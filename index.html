@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>What’s Your Current Mind‑Vibe?</title>
+<style>
+
+:root{--card-bg:rgba(255,255,255,0.9); --accent:#ff9f43; --muted:#6b7280;}
+html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+/* soft animated gradient background */
+body{background:linear-gradient(120deg,#fffaf0,#f0fff8 50%,#fff6fb);overflow:auto;}
+.bg-anim{position:fixed;inset:0;z-index:-1;overflow:hidden;}
+.blob{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(60px);opacity:0.55;animation:move 14s ease-in-out infinite;}
+.b1{background:linear-gradient(120deg,#ffd6a5,#fdffb6);left:-20vmax;top:-10vmax;animation-delay:0s}
+.b2{background:linear-gradient(120deg,#a0c4ff,#bdb2ff);right:-18vmax;bottom:-8vmax;animation-delay:3s}
+.b3{background:linear-gradient(120deg,#caffbf,#9bf6ff);left:10vmax;bottom:-20vmax;animation-delay:6s;opacity:0.5}
+@keyframes move{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax, -4vmax) scale(1.08)}100%{transform:translate(0,0) scale(1)}}
+
+.wrap{max-width:760px;margin:40px auto;padding:22px;}
+.card{background:var(--card-bg);border-radius:16px;box-shadow:0 10px 30px rgba(12,12,20,0.08);padding:26px;}
+h1{margin:0 0 6px 0;font-size:26px;}
+p.lead{margin:0;color:var(--muted);}
+
+.progress{height:8px;background:linear-gradient(90deg,#efeef8,#fff);border-radius:999px;margin:18px 0;overflow:hidden;}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,#ffd0a8,#9bd3ff);transition:width 400ms ease;}
+
+.question-card{padding:18px;border-radius:12px;margin-top:14px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.9));}
+.qnum{font-size:14px;color:var(--muted);}
+.qtext{font-size:18px;margin:10px 0 14px 0;color:#111827;line-height:1.4;}
+
+.options{display:grid;grid-template-columns:1fr;gap:10px;}
+.opt{background:#fff;padding:12px 14px;border-radius:10px;border:1px solid rgba(15,23,42,0.04);cursor:pointer;display:flex;align-items:center;gap:12px;transition:transform 140ms ease, box-shadow 140ms;}
+.opt:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(2,6,23,0.06);}
+.opt.selected{background:linear-gradient(90deg,rgba(255,159,67,0.12),rgba(155,211,255,0.12));border-color:rgba(255,159,67,0.22);}
+
+.label{font-weight:600;color:#0f172a;}
+.small{font-size:13px;color:var(--muted);margin-left:auto;opacity:0.9;font-weight:500;}
+
+.controls{display:flex;justify-content:space-between;gap:10px;margin-top:16px;}
+.btn{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,159,67,0.12);}
+.ghost{background:transparent;border:1px solid rgba(15,23,42,0.06);padding:10px 14px;border-radius:10px;cursor:pointer;color:#111827;font-weight:600;}
+
+.result{padding:18px;border-radius:12px;margin-top:14px;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.95));}
+.result h2{margin:0 0 6px 0;font-size:20px;}
+.result p{margin:6px 0;color:#374151;}
+
+footer{margin-top:14px;font-size:13px;color:var(--muted);text-align:center;}
+@media(max-width:520px){.wrap{padding:14px;} .qtext{font-size:16px;} .opt{padding:12px;}}
+</style>
+</head>
+<body>
+<div class="bg-anim" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="wrap"><div class="card" role="application" aria-labelledby="title">
+<h1 id="title">What’s Your Current Mind‑Vibe?</h1>
+<p class="lead">A light, one-question-at-a-time self-check for high school students. Choose the option that fits best — each option counts toward a final Mind‑Vibe score.</p>
+<div class="progress" aria-hidden="true"><div class="bar" id="bar" style="width:0%"></div></div>
+<div id="quizArea">
+<div class="question-card" id="q1" data-index="1" style="display:block;">
+<div class="qnum">Question 1 of 12</div>
+<div class="qtext">When you have several assignments due at once, what’s your first reaction?</div>
+<div class="options">
+<div class="opt" role="button" tabindex="0" data-value="1" data-q="1"><div class="label">A. I make a quick plan and start calmly.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="2" data-q="1"><div class="label">B. I feel a bit nervous but get to work.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="3" data-q="1"><div class="label">C. I keep thinking about which one to start with.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="4" data-q="1"><div class="label">D. I can’t focus because my mind jumps between tasks.</div></div>
+</div>
+</div>
+<div class="question-card" id="q2" data-index="2" style="display:none;">
+<div class="qnum">Question 2 of 12</div>
+<div class="qtext">How often do you replay small mistakes in your head?</div>
+<div class="options">
+<div class="opt" role="button" tabindex="0" data-value="1" data-q="2"><div class="label">A. Rarely — I just move on.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="2" data-q="2"><div class="label">B. Sometimes, but I forget soon.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="3" data-q="2"><div class="label">C. Quite often — I think about them a lot.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="4" data-q="2"><div class="label">D. Almost always — they keep popping up.</div></div>
+</div>
+</div>
+<div class="question-card" id="q3" data-index="3" style="display:none;">
+<div class="qnum">Question 3 of 12</div>
+<div class="qtext">Before an exam or presentation, your thoughts are usually…</div>
+<div class="options">
+<div class="opt" role="button" tabindex="0" data-value="1" data-q="3"><div class="label">A. “I’ll do my best, whatever happens.”</div></div>
+<div class="opt" role="button" tabindex="0" data-value="2" data-q="3"><div class="label">B. “Hope I remember everything!”</div></div>
+<div class="opt" role="button" tabindex="0" data-value="3" data-q="3"><div class="label">C. “What if I mess up?”</div></div>
+<div class="opt" role="button" tabindex="0" data-value="4" data-q="3"><div class="label">D. “I can’t stop worrying about the worst outcome.”</div></div>
+</div>
+</div>
+<div class="question-card" id="q4" data-index="4" style="display:none;">
+<div class="qnum">Question 4 of 12</div>
+<div class="qtext">How does your body feel the night before something important?</div>
+<div class="options">
+<div class="opt" role="button" tabindex="0" data-value="1" data-q="4"><div class="label">A. Relaxed, maybe a little excited.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="2" data-q="4"><div class="label">B. Slightly tense but okay.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="3" data-q="4"><div class="label">C. Hard to fall asleep.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="4" data-q="4"><div class="label">D. Heart racing or restless for hours.</div></div>
+</div>
+</div>
+<div class="question-card" id="q5" data-index="5" style="display:none;">
+<div class="qnum">Question 5 of 12</div>
+<div class="qtext">When something unexpected happens (e.g., pop quiz), you usually…</div>
+<div class="options">
+<div class="opt" role="button" tabindex="0" data-value="1" data-q="5"><div class="label">A. Adjust quickly.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="2" data-q="5"><div class="label">B. Feel surprised, then get over it.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="3" data-q="5"><div class="label">C. Feel uneasy for a while.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="4" data-q="5"><div class="label">D. Can’t stop thinking about it for the rest of the day.</div></div>
+</div>
+</div>
+<div class="question-card" id="q6" data-index="6" style="display:none;">
+<div class="qnum">Question 6 of 12</div>
+<div class="qtext">After a long day, how do you usually feel?</div>
+<div class="options">
+<div class="opt" role="button" tabindex="0" data-value="1" data-q="6"><div class="label">A. Tired but content.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="2" data-q="6"><div class="label">B. A bit drained, need a break.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="3" data-q="6"><div class="label">C. Exhausted and worried about tomorrow.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="4" data-q="6"><div class="label">D. Too wired to relax or sleep.</div></div>
+</div>
+</div>
+<div class="question-card" id="q7" data-index="7" style="display:none;">
+<div class="qnum">Question 7 of 12</div>
+<div class="qtext">When you feel stressed, what do you usually do?</div>
+<div class="options">
+<div class="opt" role="button" tabindex="0" data-value="1" data-q="7"><div class="label">A. Take a short break or talk to a friend.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="2" data-q="7"><div class="label">B. Try to finish things faster.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="3" data-q="7"><div class="label">C. Keep everything to myself.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="4" data-q="7"><div class="label">D. Avoid what’s stressing me out.</div></div>
+</div>
+</div>
+<div class="question-card" id="q8" data-index="8" style="display:none;">
+<div class="qnum">Question 8 of 12</div>
+<div class="qtext">How often do you compare yourself to others (grades, appearance, skills)?</div>
+<div class="options">
+<div class="opt" role="button" tabindex="0" data-value="1" data-q="8"><div class="label">A. Rarely — everyone has their own path.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="2" data-q="8"><div class="label">B. Sometimes, just for motivation.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="3" data-q="8"><div class="label">C. Quite a bit — it affects how I feel.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="4" data-q="8"><div class="label">D. Almost always — I feel behind often.</div></div>
+</div>
+</div>
+<div class="question-card" id="q9" data-index="9" style="display:none;">
+<div class="qnum">Question 9 of 12</div>
+<div class="qtext">When your plan doesn’t go as expected, you tend to…</div>
+<div class="options">
+<div class="opt" role="button" tabindex="0" data-value="1" data-q="9"><div class="label">A. Stay calm and adapt.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="2" data-q="9"><div class="label">B. Feel frustrated for a moment.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="3" data-q="9"><div class="label">C. Keep thinking about what went wrong.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="4" data-q="9"><div class="label">D. Feel like giving up.</div></div>
+</div>
+</div>
+<div class="question-card" id="q10" data-index="10" style="display:none;">
+<div class="qnum">Question 10 of 12</div>
+<div class="qtext">How often do you take time for things that make you happy (music, hobbies, walks)?</div>
+<div class="options">
+<div class="opt" role="button" tabindex="0" data-value="1" data-q="10"><div class="label">A. Almost every day.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="2" data-q="10"><div class="label">B. A few times a week.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="3" data-q="10"><div class="label">C. Occasionally when I remember.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="4" data-q="10"><div class="label">D. Rarely — there’s too much to do.</div></div>
+</div>
+</div>
+<div class="question-card" id="q11" data-index="11" style="display:none;">
+<div class="qnum">Question 11 of 12</div>
+<div class="qtext">If a friend feels anxious, what’s your first instinct?</div>
+<div class="options">
+<div class="opt" role="button" tabindex="0" data-value="1" data-q="11"><div class="label">A. Listen and comfort them.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="2" data-q="11"><div class="label">B. Encourage them to relax.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="3" data-q="11"><div class="label">C. Feel their stress rubbing off on me.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="4" data-q="11"><div class="label">D. Feel helpless or avoid the topic.</div></div>
+</div>
+</div>
+<div class="question-card" id="q12" data-index="12" style="display:none;">
+<div class="qnum">Question 12 of 12</div>
+<div class="qtext">How often do you notice your breathing or heartbeat when nervous?</div>
+<div class="options">
+<div class="opt" role="button" tabindex="0" data-value="1" data-q="12"><div class="label">A. Hardly ever.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="2" data-q="12"><div class="label">B. Sometimes.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="3" data-q="12"><div class="label">C. Often.</div></div>
+<div class="opt" role="button" tabindex="0" data-value="4" data-q="12"><div class="label">D. Almost every time I’m stressed.</div></div>
+</div>
+</div>
+</div> <!-- quizArea -->
+<div class="controls"><button class="ghost" id="prevBtn" style="visibility:hidden">Back</button><button class="btn" id="nextBtn">Next</button></div>
+<div id="resultBox" style="display:none" class="result" role="region" aria-live="polite"></div>
+<footer>Note: This is a friendly self-check — not a clinical diagnosis. If your result concerns you, consider talking to a trusted adult or counselor.</footer>
+</div></div>
+<script>
+const total = 12;
+let answers = Array(total).fill(0);
+let current = 1;
+function updateProgress(){
+  const filled = answers.filter(a=>a>0).length;
+  const pct = Math.round((filled/total)*100);
+  document.getElementById('bar').style.width = pct + '%';
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelectorAll('.opt').forEach(el=>{
+    el.addEventListener('click', ()=>{ selectOption(el); });
+    el.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); selectOption(el); } });
+  });
+  document.getElementById('prevBtn').addEventListener('click', ()=>{ if(current>1) goTo(current-1); });
+  document.getElementById('nextBtn').addEventListener('click', ()=>{ if(current<total) goTo(current+1); else showResult(); });
+  updateProgress();
+});
+function selectOption(el){
+  const q = parseInt(el.dataset.q) - 1;
+  const val = parseInt(el.dataset.value);
+  document.querySelectorAll('#q'+(q+1)+' .opt').forEach(o=> o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[q] = val;
+  updateProgress();
+  setTimeout(()=>{ if(current < total) goTo(current+1); else showResult(); }, 420);
+}
+function goTo(n){ if(n<1 || n>total) return; document.getElementById('q'+current).style.display='none'; current = n; document.getElementById('q'+current).style.display='block'; document.getElementById('prevBtn').style.visibility = current===1?'hidden':'visible'; document.getElementById('nextBtn').textContent = current===total? 'See My Result' : 'Next'; window.scrollTo({top:0,behavior:'smooth'}); }
+function showResult(){ if(answers.some(a=>a===0)){ const idx = answers.findIndex(a=>a===0)+1; goTo(idx); return; } const sum = answers.reduce((s,v)=>s+v,0); let tier=0; if(sum <= 20) tier = 0; else if(sum <= 28) tier = 1; else if(sum <= 36) tier = 2; else tier = 3; const boxes = document.getElementById('resultBox');
+const res = [{"title": "\ud83c\udf3f Chill Cloud", "text": "You seem to be handling things with ease \u2014 nice balance. Keep the good habits going!", "tip": "Tiny reward: play one favorite song after study sessions."}, {"title": "\ud83d\udc1d Busy Bee", "text": "You're active and productive, with a touch of nervous energy. Short breaks help reset you.", "tip": "Quick tip: try a 2-minute walk between tasks."}, {"title": "\ud83d\udcad Thought Cyclone", "text": "You think a lot about things \u2014 useful in moderation. Grounding practices can calm your mind.", "tip": "Pro move: write down one small win before bed."}, {"title": "\ud83c\udf0b Overthinking Volcano", "text": "That\u2019s heavy \u2014 it could help to talk to someone you trust or a counselor. You don't have to carry it alone.", "tip": "Support step: text a friend 'Can we chat for 5?' and see how it goes."}];
+boxes.style.display='block'; boxes.innerHTML = `<h2>${res[tier].title} — (${sum} / 48)</h2><p>${res[tier].text}</p><p><strong>Tip: ${res[tier].tip}</strong></p>`; document.getElementById('quizArea').style.display='none'; document.querySelector('.controls').style.display='none'; document.getElementById('bar').style.width = '100%'; window.scrollTo({top:0,behavior:'smooth'});
+ }
+document.addEventListener('keydown', (e)=>{ if(e.key === 'ArrowLeft') document.getElementById('prevBtn').click(); if(e.key === 'ArrowRight') document.getElementById('nextBtn').click(); });
+</script>
